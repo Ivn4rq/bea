@@ -6,165 +6,210 @@
 <title>Beabadoobee All Songs Quiz</title>
 <style>
   :root {
-    --bg: #121214;
-    --card: #1c1c21;
-    --border: #2c2c34;
-    --text: #f3f3f5;
-    --muted: #9a9aa6;
-    --accent: #e87ea1;
-    --accent-dim: rgba(232, 126, 161, 0.16);
-    --green: #4ade80;
-    --red: #f87171;
+    --paper: #fbf7f2;
+    --surface: #ffffff;
+    --ink: #231f20;
+    --muted: #6e6568;
+    --line: #e5d8cf;
+    --rose: #e58ca8;
+    --rose-soft: #fce8ef;
+    --peach: #f7dfd4;
+    --mint: #dff3e7;
+    --mint-ink: #1b5e3a;
+    --coral: #fde2e2;
+    --coral-ink: #8f2424;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding-bottom: 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(229, 140, 168, 0.16), transparent 42%),
+      radial-gradient(circle at 92% 12%, rgba(247, 223, 212, 0.7), transparent 45%),
+      var(--paper);
+    color: var(--ink);
+    padding-bottom: 52px;
   }
   .sticky-top {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(18, 18, 20, 0.96);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 14px;
+    background: rgba(251, 247, 242, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 14px 10px;
   }
   .header-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-bottom: 8px;
+  }
+  .title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   h1 {
     font-size: 16px;
     margin: 0;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .badge {
+    font-size: 11px;
     font-weight: 700;
+    background: var(--rose-soft);
+    color: #9e3b5c;
+    border: 1px solid rgba(229, 140, 168, 0.45);
+    padding: 2px 8px;
+    border-radius: 999px;
   }
   .stats {
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
     display: flex;
-    gap: 12px;
-    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
   }
-  .score { color: var(--accent); font-weight: 700; }
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .score { color: #b84a6e; }
   .timer { color: var(--muted); }
-  .progress-wrap {
+  .progress-track {
+    height: 6px;
     width: 100%;
-    height: 5px;
-    background: var(--border);
-    border-radius: 99px;
+    background: var(--peach);
+    border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
-  .progress-bar {
+  .progress-fill {
     height: 100%;
     width: 0%;
-    background: var(--accent);
-    transition: width 0.2s ease;
+    background: linear-gradient(90deg, var(--rose), #f2a68d);
+    transition: width 0.22s ease;
   }
   input[type="text"] {
     width: 100%;
-    padding: 12px 14px;
+    padding: 11px 14px;
     font-size: 16px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
     outline: none;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(35, 31, 32, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  input[type="text"]:focus { border-color: var(--accent); }
+  input[type="text"]:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(229, 140, 168, 0.22);
+  }
+  input[type="text"].flash {
+    border-color: #34a86b;
+    box-shadow: 0 0 0 3px rgba(52, 168, 107, 0.2);
+  }
   .controls {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     margin-top: 8px;
     flex-wrap: wrap;
   }
   button {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 13px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
   }
   button.primary {
-    background: var(--accent);
-    color: #121214;
-    border-color: var(--accent);
+    background: var(--rose);
+    border-color: var(--rose);
+    color: #fff;
   }
-  button:active { opacity: 0.8; }
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 12px 14px;
+  button:active { transform: scale(0.98); }
+  .table-wrap {
+    max-width: 720px;
+    margin: 12px auto 0;
+    padding: 0 10px;
   }
-  .album-block {
-    margin-bottom: 18px;
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(35, 31, 32, 0.05);
   }
-  .album-title {
-    font-size: 13px;
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th {
+    background: var(--rose-soft);
+    color: #5c2739;
+    font-size: 11.5px;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--muted);
-    margin: 0 0 8px 2px;
-    display: flex;
-    justify-content: space-between;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 6px;
-  }
-  .slot {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+  th.col-album { width: 41%; border-right: 1px solid var(--line); }
+  th.col-song { width: 59%; }
+  td {
+    border-bottom: 1px solid #f1e7e1;
     padding: 8px 10px;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 36px;
+    font-size: 13.5px;
+    line-height: 1.25;
+    vertical-align: middle;
   }
-  .num {
-    color: var(--muted);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    min-width: 18px;
-  }
-  .title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .slot.guessed {
-    background: var(--accent-dim);
-    border-color: var(--accent);
-    color: var(--text);
+  tr:last-child td { border-bottom: none; }
+  td.album-cell {
+    background: #fdf3ee;
+    border-right: 1px solid #f1e7e1;
+    text-align: center;
     font-weight: 600;
+    color: #5a484c;
   }
-  .slot.guessed .num { color: var(--accent); }
-  .slot.missed {
-    border-color: rgba(248, 113, 113, 0.5);
-    color: var(--red);
+  td.song-cell {
+    background: var(--surface);
+    font-weight: 600;
+    color: var(--ink);
   }
-  .hint-text { color: var(--muted); font-style: italic; font-size: 12px; }
+  tr.guessed td.song-cell {
+    background: var(--mint);
+    color: var(--mint-ink);
+  }
+  tr.missed td.song-cell {
+    background: var(--coral);
+    color: var(--coral-ink);
+  }
+  .hint-text {
+    color: #9b8e92;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 12px;
+  }
   .banner {
     display: none;
-    background: rgba(74, 222, 128, 0.14);
-    border: 1px solid var(--green);
-    color: var(--green);
-    padding: 10px 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    font-weight: 600;
+    background: var(--mint);
+    border: 1px solid #9ad5b3;
+    color: var(--mint-ink);
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-weight: 700;
     font-size: 14px;
     text-align: center;
   }
@@ -174,14 +219,17 @@
 
 <div class="sticky-top">
   <div class="header-row">
-    <h1>beabadoobee — All Songs</h1>
+    <div class="title-group">
+      <h1>beabadoobee</h1>
+      <span class="badge">offline quiz</span>
+    </div>
     <div class="stats">
-      <span class="score" id="score">0 / 0</span>
-      <span class="timer" id="timer">00:00</span>
+      <span class="pill score" id="score">0 / 0</span>
+      <span class="pill timer" id="timer">00:00</span>
     </div>
   </div>
-  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-  <input type="text" id="guessInput" placeholder="Type a song title..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <input type="text" id="guessInput" placeholder="Start typing a song or 3+ word acronym..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
   <div class="controls">
     <button class="primary" id="startBtn">Start Timer</button>
     <button id="hintBtn">Show Hints</button>
@@ -190,41 +238,158 @@
   </div>
 </div>
 
-<div class="container">
-  <div class="banner" id="banner">You named every single song!</div>
-  <div id="quizRoot"></div>
+<div class="table-wrap">
+  <div class="banner" id="banner">Full discography cleared!</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-album">Era / Album</th>
+          <th class="col-song">Song</th>
+        </tr>
+      </thead>
+      <tbody id="quizBody"></tbody>
+    </table>
+  </div>
 </div>
 
 <script>
 const SECTIONS = [
+  { name: "Lice", songs: ["Home Alone", "Bobby", "Spacing Out", "Angry Song"] },
+  { name: "Patched Up", songs: ["Everest", "Tired", "Dance with Me", "Art Class", "If You Want To", "Eighteen", "The Way I Spoke"] },
+  { name: "Loveworm", songs: ["Disappear", "1999", "Apple Cider", "Ceilings", "Angel", "You Lie All the Time"] },
+  { name: "Space Cadet", songs: ["Are You Sure", "I Wish I Was Stephen Malkmus", "Sun More Often", "She Plays Bass", "Space Cadet"] },
+  { name: "Fake It Flowers", songs: ["Care", "Worth It", "Dye It Red", "Back to Mars", "Charlie Brown", "Emo Song", "Sorry", "Further Away", "Horen Sarrison", "How Was Your Day?", "Together", "Yoshimi, Forest, Magdalene"] },
+  { name: "Our Extended Play", songs: ["Last Day On Earth", "Cologne", "Animal Noises", "He Gets Me So High"] },
+  { name: "Beatopia", songs: ["Beatopia Cultsong", "10:36", "Sunny Day", "See You Soon", "Ripples", "The Perfect Pair", "Broken CD", "Talk", "Lovesong", "Pictures of Us", "Fairy Song", "Don't Get the Deal", "Tinkerbell Is Overrated", "You're Here That's the Thing"] },
+  { name: "This Is How Tomorrow Moves", songs: ["Take a Bite", "California", "One Time", "Real Man", "Tie My Shoes", "Girl Song", "Coming Home", "Ever Seen", "A Cruel Affair", "Post", "Beaches", "Everything I Want", "The Man Who Left Too Soon", "This Is How It Went"] },
+  { name: "Pylon", songs: ["Pylon", "Sun Has Set", "Estranged", "Switchblade", "Write Me a Letter", "It's Alright", "In Motion", "Memories", "Nothing to Prove", "Radio", "Powerlines", "Spark", "Despite That", "Satellite"] },
   {
-    name: "Lice",
-    songs: ["Home Alone", "Bobby", "Spacing Out", "Angry Song"]
-  },
-  {
-    name: "Patched Up",
-    songs: ["Everest", "Tired", "Dance with Me", "Art Class", "If You Want To", "Eighteen", "The Way I Spoke"]
-  },
-  {
-    name: "Loveworm",
-    songs: ["Disappear", "1999", "Apple Cider", "Ceilings", "Angel", "You Lie All the Time"]
-  },
-  {
-    name: "Space Cadet",
-    songs: ["Are You Sure", "I Wish I Was Stephen Malkmus", "Sun More Often", "She Plays Bass", "Space Cadet"]
-  },
-  {
-    name: "Fake It Flowers",
-    songs: ["Care", "Worth It", "Dye It Red", "Back to Mars", "Charlie Brown", "Emo Song", "Sorry", "Further Away", "Horen Sarrison", "How Was Your Day?", "Together", "Yoshimi, Forest, Magdalene"]
-  },
-  {
-    name: "Our Extended Play",
-    songs: ["Last Day On Earth", "Cologne", "Animal Noises", "He Gets Me So High"]
-  },
-  {
-    name: "Beatopia",
-    songs: ["Beatopia Cultsong", "10:36", "Sunny Day", "See You Soon", "Ripples", "The Perfect Pair", "Broken CD", "Talk", "Lovesong", "Pictures of Us", "Fairy Song", "Don't Get the Deal", "Tinkerbell Is Overrated", "You're Here That's the Thing"]
-  },
-  {
-    name: "This Is How Tomorrow Moves",
-    songs: ["Take a Bite", "California", "One Time", "Real Man", "Tie My Shoes", "Girl Song", "Coming Home", "Ever Seen", "A Cruel Affair
+    name: "Collab",
+    songs: [
+      "The Moon Song",
+      "Speed Dial",
+      { title: "death bed (coffee for your head)", aliases: ["death bed", "coffee for your head"] },
+      { title: "Hurry Home", aliases: ["hurry home with beabadoobee"] },
+      "Silver Into Rain",
+      { title: "fall in love with a girl", aliases: ["fall in love with a girl feat beabadoobee"] },
+      "iScream",
+      { title: "CYBERKISS 2 U*", aliases: ["cyberkiss 2 u"] },
+      { title: "Glue Song (feat. Clairo)", aliases: ["glue song"] },
+      "A Night To Remember",
+      { title: "Fear Of Flying", aliases: ["fear of flying feat amine"] },
+      { title: "All I Did Was Dream of You", aliases: ["all i did was dream of you feat the marias"] }
+    ]
+  }
+];
+
+function norm(str) {
+  return str.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
+}
+
+function getAcronym(str) {
+  const words = str
+    .toLowerCase()
+    .replace(/\(feat\..*?\)/gi, "")
+    .replace(/[()]/g, " ")
+    .replace(/[^a-z0-9\s']/g, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  return words.length >= 3 ? words.map(w => w[0]).join("") : null;
+}
+
+const tracks = [];
+SECTIONS.forEach(sec => {
+  sec.songs.forEach(item => {
+    const title = typeof item === "string" ? item : item.title;
+    const rawAliases = typeof item === "string" ? [] : (item.aliases || []);
+    const keys = new Set([norm(title), norm(title.replace(/\*/g, ""))]);
+    const acr = getAcronym(title);
+    if (acr) keys.add(acr);
+    rawAliases.forEach(a => {
+      keys.add(norm(a));
+      const aAcr = getAcronym(a);
+      if (aAcr) keys.add(aAcr);
+    });
+    tracks.push({ album: sec.name, title, acr, keys, guessed: false, missed: false });
+  });
+});
+
+let seconds = 0, timerId = null, showHints = false, gameOver = false;
+const quizBody = document.getElementById("quizBody");
+const guessInput = document.getElementById("guessInput");
+const scoreEl = document.getElementById("score");
+const timerEl = document.getElementById("timer");
+const progressFill = document.getElementById("progressFill");
+const banner = document.getElementById("banner");
+
+function formatTime(s) {
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function startTimer() {
+  if (timerId || gameOver) return;
+  timerId = setInterval(() => { seconds++; timerEl.textContent = formatTime(seconds); }, 1000);
+}
+function stopTimer() { clearInterval(timerId); timerId = null; }
+
+function render() {
+  quizBody.innerHTML = "";
+  let guessedCount = 0;
+  tracks.forEach(t => {
+    if (t.guessed) guessedCount++;
+    const tr = document.createElement("tr");
+    if (t.guessed) tr.className = "guessed";
+    else if (t.missed) tr.className = "missed";
+
+    const tdAlbum = document.createElement("td");
+    tdAlbum.className = "album-cell";
+    tdAlbum.textContent = t.album;
+
+    const tdSong = document.createElement("td");
+    tdSong.className = "song-cell";
+    if (t.guessed || t.missed) tdSong.textContent = t.title;
+    else if (showHints) tdSong.innerHTML = `<span class="hint-text">${t.acr ? `${t.title[0]}... (${t.acr.toUpperCase()})` : `${t.title[0]}...`}</span>`;
+    else tdSong.innerHTML = "&nbsp;";
+
+    tr.append(tdAlbum, tdSong);
+    quizBody.appendChild(tr);
+  });
+
+  scoreEl.textContent = `${guessedCount} / ${tracks.length}`;
+  progressFill.style.width = `${(guessedCount / tracks.length) * 100}%`;
+  if (guessedCount === tracks.length) {
+    stopTimer();
+    gameOver = true;
+    banner.style.display = "block";
+    guessInput.disabled = true;
+  }
+}
+
+guessInput.addEventListener("input", () => {
+  if (gameOver) return;
+  const val = norm(guessInput.value);
+  if (!val) return;
+  startTimer();
+
+  let matched = false;
+  tracks.forEach(t => {
+    if (!t.guessed && t.keys.has(val)) { t.guessed = true; matched = true; }
+  });
+  if (matched) {
+    guessInput.value = "";
+    guessInput.classList.add("flash");
+    setTimeout(() => guessInput.classList.remove("flash"), 260);
+    render();
+  }
+});
+
+document.getElementById("startBtn").addEventListener("click", () => { startTimer(); guessInput.focus(); });
+document.getElementById("hintBtn").addEventListener("click", (e) => { showHints = !showHints; e.target.textContent = showHints ? "Hide Hints" : "Show Hints"; render(); });
+document.getElementById("giveUpBtn").addEventListener("click", () => { stopTimer(); gameOver = true; guessInput.disabled = true; tracks.forEach(t => { if (!t.guessed) t.missed = true; }); render(); });
+document.getElementById("resetBtn").addEventListener("click", () => { stopTimer(); seconds = 0; gameOver = false; banner.style.display = "none"; guessInput.disabled = false; guessInput.value = ""; timerEl.textContent = "00:00"; tracks.forEach(t => { t.guessed = false; t.missed = false; }); render(); });
+
+render();
+</script>
+</body>
+</html>
