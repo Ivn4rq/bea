@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Beabadoobee All Songs Quiz</title>
+<style>
+  :root {
+    --bg: #121214;
+    --card: #1c1c21;
+    --border: #2c2c34;
+    --text: #f3f3f5;
+    --muted: #9a9aa6;
+    --accent: #e87ea1;
+    --accent-dim: rgba(232, 126, 161, 0.16);
+    --green: #4ade80;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 40px;
+  }
+  .sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(18, 18, 20, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+  }
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 16px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .stats {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .score { color: var(--accent); font-weight: 700; }
+  .timer { color: var(--muted); }
+  .progress-wrap {
+    width: 100%;
+    height: 5px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.2s ease;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--accent); }
+  .controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.primary {
+    background: var(--accent);
+    color: #121214;
+    border-color: var(--accent);
+  }
+  button:active { opacity: 0.8; }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px 14px;
+  }
+  .album-block {
+    margin-bottom: 18px;
+  }
+  .album-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 8px 2px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 6px;
+  }
+  .slot {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+  }
+  .num {
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    min-width: 18px;
+  }
+  .title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .slot.guessed {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .slot.guessed .num { color: var(--accent); }
+  .slot.missed {
+    border-color: rgba(248, 113, 113, 0.5);
+    color: var(--red);
+  }
+  .hint-text { color: var(--muted); font-style: italic; font-size: 12px; }
+  .banner {
+    display: none;
+    background: rgba(74, 222, 128, 0.14);
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="sticky-top">
+  <div class="header-row">
+    <h1>beabadoobee — All Songs</h1>
+    <div class="stats">
+      <span class="score" id="score">0 / 0</span>
+      <span class="timer" id="timer">00:00</span>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <input type="text" id="guessInput" placeholder="Type a song title..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <div class="controls">
+    <button class="primary" id="startBtn">Start Timer</button>
+    <button id="hintBtn">Show Hints</button>
+    <button id="giveUpBtn">Give Up</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="banner" id="banner">You named every single song!</div>
+  <div id="quizRoot"></div>
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    name: "Lice",
+    songs: ["Home Alone", "Bobby", "Spacing Out", "Angry Song"]
+  },
+  {
+    name: "Patched Up",
+    songs: ["Everest", "Tired", "Dance with Me", "Art Class", "If You Want To", "Eighteen", "The Way I Spoke"]
+  },
+  {
+    name: "Loveworm",
+    songs: ["Disappear", "1999", "Apple Cider", "Ceilings", "Angel", "You Lie All the Time"]
+  },
+  {
+    name: "Space Cadet",
+    songs: ["Are You Sure", "I Wish I Was Stephen Malkmus", "Sun More Often", "She Plays Bass", "Space Cadet"]
+  },
+  {
+    name: "Fake It Flowers",
+    songs: ["Care", "Worth It", "Dye It Red", "Back to Mars", "Charlie Brown", "Emo Song", "Sorry", "Further Away", "Horen Sarrison", "How Was Your Day?", "Together", "Yoshimi, Forest, Magdalene"]
+  },
+  {
+    name: "Our Extended Play",
+    songs: ["Last Day On Earth", "Cologne", "Animal Noises", "He Gets Me So High"]
+  },
+  {
+    name: "Beatopia",
+    songs: ["Beatopia Cultsong", "10:36", "Sunny Day", "See You Soon", "Ripples", "The Perfect Pair", "Broken CD", "Talk", "Lovesong", "Pictures of Us", "Fairy Song", "Don't Get the Deal", "Tinkerbell Is Overrated", "You're Here That's the Thing"]
+  },
+  {
+    name: "This Is How Tomorrow Moves",
+    songs: ["Take a Bite", "California", "One Time", "Real Man", "Tie My Shoes", "Girl Song", "Coming Home", "Ever Seen", "A Cruel Affair
