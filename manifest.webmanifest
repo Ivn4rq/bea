@@ -1,0 +1,9 @@
+{
+  "name": "beabadoobee All Songs Quiz",
+  "short_name": "bea quiz",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f2",
+  "theme_color": "#e58ca8"
+}
